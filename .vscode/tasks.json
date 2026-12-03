@@ -1,0 +1,37 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Configure and build STM32 (Debug)",
+			"type": "shell",
+			"command": "cube-cmake",
+			"args": [
+				"-S",
+				".",
+				"-B",
+				"build/Debug",
+				"-G",
+				"Ninja",
+				"-DCMAKE_BUILD_TYPE=Debug"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build STM32 firmware (Debug)",
+			"type": "shell",
+			"command": "cube-cmake",
+			"args": [
+				"--build",
+				"build/Debug",
+				"--parallel"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		}
+	]
+}

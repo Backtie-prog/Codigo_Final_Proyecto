@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug STM32F401 with ST-Link",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/Prueba_componentes.elf",
+            "servertype": "openocd",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "device": "STM32F401CCUx",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build STM32 firmware (Debug)",
+            "showDevDebugOutput": "none"
+        }
+    ]
+}
